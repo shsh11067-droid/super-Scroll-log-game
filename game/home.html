@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>游戏大厅 - 2D</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        body {
+            overflow: hidden;
+            background: #1a1a2e;
+        }
+        #gameCanvasWrap {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            background: url('') no-repeat center;
+            background-color: #224;
+        }
+        /* 地面格子效果 */
+        #gameCanvasWrap::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: 
+                linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+        }
+        /* 玩家 */
+        #player {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: #16213e;
+            border: 3px solid #00d9ff;
+            border-radius: 50%;
+            transition: left 0.08s ease-out, top 0.08s ease-out;
+            z-index: 10;
+        }
+        /* 房间按钮 */
+        .room-btn {
+            position: absolute;
+            padding: 14px 22px;
+            font-size: 16px;
+            color: #fff;
+            background: #0f3460;
+            border: 2px solid #165397;
+            border-radius: 12px;
+            cursor: pointer;
+            z-index: 5;
+        }
+        .room-btn:hover {
+            background: #165397;
+            transform: scale(1.05);
+        }
+        #tip {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            color: #aaa;
+            z-index: 99;
+        }
+    </style>
+</head>
+<body>
+    <div id="gameCanvasWrap">
+        <div id="tip">WASD / 方向键移动玩家</div>
+
+        <div id="player"></div>
+
+        <!-- 各个房间入口 -->
+        <button class="room-btn" style="left:150px;top:180px;" onclick="enterRoom('房间一')">房间一</button>
+        <button class="room-btn" style="left:350px;top:120px;" onclick="enterRoom('房间二')">房间二</button>
+        <button class="room-btn" style="left:550px;top:240px;" onclick="enterRoom('房间三')">房间三</button>
+        <button class="room-btn" style="left:220px;top:360px;" onclick="enterRoom('联机大厅')">联机大厅</button>
+    </div>
+
+    <script>
+        const player = document.getElementById('player');
+        let x = 80;
+        let y = 80;
+        const speed = 6;
+        const keys = {};
+
+        // 更新玩家位置
+        function renderPlayer() {
+            player.style.left = x + 'px';
+            player.style.top = y + 'px';
+        }
+
+        // 键盘监听
+        document.addEventListener('keydown', e => {
+            keys[e.code] = true;
+        });
+        document.addEventListener('keyup', e => {
+            keys[e.code] = false;
+        });
+
+        // 游戏循环
+        function loop() {
+            if (keys['KeyW'] || keys['ArrowUp']) y -= speed;
+            if (keys['KeyS'] || keys['ArrowDown']) y += speed;
+            if (keys['KeyA'] || keys['ArrowLeft']) x -= speed;
+            if (keys['KeyD'] || keys['ArrowRight']) x += speed;
+
+            // 边界限制
+            x = Math.max(0, Math.min(window.innerWidth - 40, x));
+            y = Math.max(0, Math.min(window.innerHeight - 40, y));
+
+            renderPlayer();
+            requestAnimationFrame(loop);
+        }
+
+        // 进入房间函数，你可以改成跳转到你的网址！
+        function enterRoom(name) {
+            alert('你进入了：' + name);
+            // 如果要访问指定网址：
+            // window.open("https://xxx.com","_blank");
+        }
+
+        renderPlayer();
+        loop();
+    </script>
+</body>
+</html>
